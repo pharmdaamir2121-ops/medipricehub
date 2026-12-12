@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Medicine Pack Price Comparison Calculator | MediPriceHub</title>
+<meta name="description" content="Compare medicine pack prices by calculating the cost per tablet, capsule, sachet or millilitre. Check matching ingredients, strengths and dosage forms before comparing.">
+<link rel="canonical" href="https://medipricehub.online/medicine-price-comparison-calculator.html">
+<link rel="stylesheet" href="style.css">
+<style>
+.calculator{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:20px 0}
+.calculator label{display:block;font-weight:700;margin-bottom:6px}
+.calculator input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.result{background:var(--soft);border:1px solid var(--line);padding:16px;border-radius:12px;margin:12px 0}
+.note{font-size:.92rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="index.html">MediPriceHub</a><nav aria-label="Main"><a href="index.html">Home</a><a href="health-guides.html">Health Guides</a><a href="medicine-price-search.html">Price Search</a><a href="about.html">About</a></nav></div></header>
+<main class="wide"><article>
+<p class="meta">Free comparison tool</p>
+<h1>Medicine pack price comparison calculator</h1>
+<p>Calculate the price per unit for two medicine packs so you can compare their cost more fairly. This tool performs arithmetic only; it does not determine whether two medicines are medically interchangeable.</p>
+<div class="answer"><strong>Before comparing:</strong> Check that the active ingredient, strength, dosage form and release type match. If any of these differ, the products may not be equivalent. Ask a pharmacist if you are unsure.</div>
+<div class="calculator">
+<section><h2>Pack A</h2><label for="priceA">Pack price (Rs)</label><input id="priceA" type="number" min="0" step="0.01" placeholder="e.g. 250"><label for="unitsA">Number of units in pack</label><input id="unitsA" type="number" min="1" step="1" placeholder="e.g. 20"><div class="result" id="resultA" aria-live="polite">Enter the price and pack quantity.</div></section>
+<section><h2>Pack B</h2><label for="priceB">Pack price (Rs)</label><input id="priceB" type="number" min="0" step="0.01" placeholder="e.g. 300"><label for="unitsB">Number of units in pack</label><input id="unitsB" type="number" min="1" step="1" placeholder="e.g. 30"><div class="result" id="resultB" aria-live="polite">Enter the price and pack quantity.</div></section>
+</div>
+<div class="result" id="comparison" aria-live="polite">Enter both packs to compare their unit prices.</div>
+<p class="note">For liquids, use millilitres as the unit quantity only when comparing the same concentration and dosage form. For tablets and capsules, enter the number of individual units. The result is not a recommendation to change brands, doses or treatment.</p>
+<h2>How to use the calculator</h2>
+<ol><li>Enter the total price printed or charged for each pack.</li><li>Enter the number of comparable units in each pack.</li><li>Compare the calculated price per unit.</li><li>Confirm current official prices through the <a href="https://e.dra.gov.pk/public/price" rel="noopener">DRAP PharmaPrice Index</a>.</li></ol>
+<p>Read our guides to <a href="medicine-pack-sizes-explained-pakistan.html">medicine pack sizes</a>, <a href="brand-vs-generic-medicines-pakistan.html">brand and generic medicines</a> and <a href="how-to-check-medicine-price-in-pakistan.html">checking medicine prices in Pakistan</a>.</p>
+<div class="warn"><strong>Important:</strong> MediPriceHub provides general educational information, not medical advice. Never change a medicine or dose solely because one pack has a lower unit price.</div>
+</article></main>
+<footer><div class="bar"><nav aria-label="Footer"><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="editorial-policy.html">Editorial Policy</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer</a></nav><span>© 2026 MediPriceHub. Educational information only.</span></div></footer>
+<script>
+(function(){
+ const ids=["priceA","unitsA","priceB","unitsB"];
+ const els=ids.map(id=>document.getElementById(id));
+ function val(el){const n=Number(el.value);return el.value.trim()!==""&&Number.isFinite(n)&&n>=0?n:null;}
+ function fmt(n){return "Rs "+n.toFixed(2);}
+ function update(){
+  const pA=val(els[0]),uA=val(els[1]),pB=val(els[2]),uB=val(els[3]);
+  const okA=pA!==null&&uA!==null&&uA>0,okB=pB!==null&&uB!==null&&uB>0;
+  const a=okA?pA/uA:null,b=okB?pB/uB:null;
+  document.getElementById("resultA").textContent=okA?fmt(a)+" per unit":"Enter a valid price and quantity.";
+  document.getElementById("resultB").textContent=okB?fmt(b)+" per unit":"Enter a valid price and quantity.";
+  const out=document.getElementById("comparison");
+  if(a===null||b===null){out.textContent="Enter both packs to compare their unit prices.";return;}
+  if(a===b){out.textContent="Both packs have the same calculated unit price.";return;}
+  const lower=a<b?"Pack A":"Pack B";
+  out.textContent=lower+" has the lower unit price by "+fmt(Math.abs(a-b))+" per unit. Compare only if the products are genuinely equivalent.";
+ }
+ els.forEach(el=>el.addEventListener("input",update));
+})();
+</script>
+</body>
+</html>
