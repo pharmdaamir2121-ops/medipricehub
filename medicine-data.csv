@@ -1,4 +1,4 @@
-Product Name,Reg. Number,Manufacturer,Category,Pack Size,Price,Effective From
+Product Name,Reg. Number,Manufacturer,Category,Pack Size,Price,Effective From,Source URL
 "Paracetamol tablets 500mg (historical 2023 notification)
 Paracetamol 500mg (historical S.R.O. 207(I)/2023)",n/a,"Historical DRAP notification; not a current product-specific price",Historical (2023),20 x 10's,Rs 534.00,"21 Feb, 2023"
 "Paracetamol + Caffeine tablets 500mg/65mg (historical 2023 notification)
@@ -22,8 +22,12 @@ Paracetamol 500mg",006386,"Wilshire Laboratories (Private) Limited",Essential Dr
 "Scot's Paracetamol 500mg Tablets
 Paracetamol 500mg",028276,"Scotmann Pharmaceuticals",Essential Drugs,200's,"Rs 412.10","20 Aug, 2026"
 "Panadol Tablets
-Paracetamol 500mg",101138,"Haleon Pakistan Limited",Essential Drugs,200's,"Rs 762.93","23 Jul, 2026"
+Paracetamol 500mg",101138,"Haleon Pakistan Limited",Essential Drugs,200's,"Rs 762.93","23 Jul, 2026",https://e.dra.gov.pk/public/price?page=1002
 "Pyrol Tablet 500mg
 Paracetamol 500mg",014891,"Semos Pharmaceuticals PVT LTD",Essential Drugs,200's,"Rs 762.93","28 Sep, 2026"
 "Sunmol 500mg Tablets
 Paracetamol 500mg",057610,"Sunshine Pharmaceuticals",Essential Drugs,200's,"Rs 742.12","27 Jul, 2026"
+
+"Anamol suspension Each 5ml contains Paracetamol 120mg",002285,"P.D.H Pharmaceuticals (Pvt) Ltd",Essential Drugs,60ml,"Rs 66.01","27 Jul, 2026",https://e.dra.gov.pk/public/price?page=1002
+"Atropine Eye Drop Each 10ml contains Atropine Sulphate 10mg",002279,"P.D.H Pharmaceuticals (Pvt) Ltd",Essential Drugs,10ml,"Rs 62.55","27 Jul, 2026",https://e.dra.gov.pk/public/price?page=1002
+"Pilocarpine 1% Eye Drop Each 10ml contains Pilocarpine Hydrochloride 1%",002280,"P.D.H Pharmaceuticals (Pvt) Ltd",Essential Drugs,15ml,"Rs 76.22","27 Jul, 2026",https://e.dra.gov.pk/public/price?page=1002
