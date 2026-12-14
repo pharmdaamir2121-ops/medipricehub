@@ -32,10 +32,10 @@
 <article>
   <p class="meta">Price search</p>
   <h1>Medicine price search</h1>
-  <p>Source: DRAP PharmaPrice Index and official DRAP notifications. Selected records checked 12 December 2026.</p>
+  <p>Source: DRAP PharmaPrice Index and official DRAP notifications. Selected records checked against DRAP's public index on 14 December 2026. Each sourced row links to the official index page used for verification.</p>
 
   <div class="answer">
-    <p>Type a <strong>generic name</strong> (the active ingredient) or a brand to see the listed products, their pack sizes and official prices. This is a small, selected dataset, not a complete list of registered medicines. Some entries are historical notifications and are labelled as such. Check the effective date on each row. If a medicine is not listed, check DRAP's <a href="https://e.dra.gov.pk/public/price" rel="noopener">PharmaPrice Index</a> directly.</p>
+    <p>Type a <strong>generic name</strong> (the active ingredient) or a brand to see the listed products, their pack sizes and official prices. This is a selected dataset, not a complete list of registered medicines. Rows with a DRAP source link were checked against the linked official index page on 14 December 2026. Historical notification entries are labelled. Check the effective date on each row and recheck DRAP before relying on a price. If a medicine is not listed, check DRAP's <a href="https://e.dra.gov.pk/public/price" rel="noopener">PharmaPrice Index</a> directly.</p>
   </div>
 
   <div class="search-box">
@@ -56,7 +56,7 @@
 
   <div class="scroll">
     <table id="tbl" hidden>
-      <thead><tr><th>Product</th><th>Manufacturer</th><th>Pack size</th><th>Price (Rs)</th><th>Per tablet (approx.)</th><th>Effective from</th></tr></thead>
+      <thead><tr><th>Product</th><th>Manufacturer</th><th>Pack size</th><th>Price (Rs)</th><th>Per tablet (approx.)</th><th>Effective from</th><th>Source</th></tr></thead>
       <tbody id="body"></tbody>
     </table>
   </div>
@@ -168,7 +168,8 @@
         pack: (t[iPack] || '').trim(),
         price: price,
         unit: (price !== null && units) ? price / units : null,
-        date: (t[iDate] || '').trim()
+        date: (t[iDate] || '').trim(),
+        source: (t[iSource] || '').trim()
       };
       item.hay = (item.brand + ' ' + item.generic + ' ' + item.man + ' ' + item.reg).toLowerCase();
       list.push(item);
@@ -206,7 +207,8 @@
         '<td>' + esc(r.pack) + '</td>' +
         '<td>' + (r.price !== null ? fmt(r.price) : '&mdash;') + '</td>' +
         '<td>' + (r.unit !== null ? fmt(r.unit) : '&mdash;') + '</td>' +
-        '<td>' + esc(r.date) + '</td></tr>';
+        '<td>' + esc(r.date) + '</td>' +
+        '<td>' + (r.source.indexOf('https://e.dra.gov.pk/') === 0 ? '<a href="' + esc(r.source) + '" target="_blank" rel="noopener">DRAP record</a>' : '&mdash;') + '</td></tr>';
     }
     body.insertAdjacentHTML('beforeend', html);
     shown = end;
