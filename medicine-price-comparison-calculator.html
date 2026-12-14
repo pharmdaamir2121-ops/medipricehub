@@ -43,7 +43,7 @@
  function unitName(type){return type==="mL"?"mL":type;}
  function update(){
   const pA=val(els[0]),uA=val(els[1]),pB=val(els[2]),uB=val(els[3]);
-  const okA=pA!==null&&uA!==null&&uA>0,okB=pB!==null&&uB!==null&&uB>0;
+  const okA=pA!==null&&pA>0&&uA!==null&&Number.isInteger(uA)&&uA>0,okB=pB!==null&&pB>0&&uB!==null&&Number.isInteger(uB)&&uB>0;
   const a=okA?pA/uA:null,b=okB?pB/uB:null;
   document.getElementById("resultA").textContent=okA?fmt(a)+" per "+unitName(document.getElementById("typeA").value):"Enter a valid positive price and quantity.";
   document.getElementById("resultB").textContent=okB?fmt(b)+" per "+unitName(document.getElementById("typeB").value):"Enter a valid positive price and quantity.";
