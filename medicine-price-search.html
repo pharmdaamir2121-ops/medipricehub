@@ -83,7 +83,7 @@
 
   <h2>How to read the results</h2>
   <ul>
-    <li><strong>Price</strong> is the price listed for that pack, in rupees, on the date shown. Prices change, so always look at the "Effective from" date.</li>
+    <li><strong>Price</strong> is the price listed for that pack, in rupees, on the date shown. Prices change, so always look at the "Effective from" date. Records with an effective date more than one year old are flagged because their current status has not been confirmed here.</li>
     <li><strong>Per tablet</strong> is worked out only for simple pack sizes such as "20 x 10's". For liquids, injections and pack formats the tool cannot safely interpret, it shows a dash. A calculated unit is only a pack-count calculation, not proof that two products are equivalent. See <a href="medicine-pack-sizes-explained-pakistan.html">pack sizes explained</a>.</li>
     <li><strong>Compare like with like:</strong> same ingredient, same strength and same form. See <a href="brand-vs-generic-medicines-pakistan.html">brand vs generic medicines</a>.</li>
       </ul>
@@ -205,6 +205,13 @@
     return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  function effectiveDateWarning(dateText) {
+    var timestamp = Date.parse(dateText);
+    if (!Number.isFinite(timestamp)) return '';
+    var ageDays = (Date.now() - timestamp) / 86400000;
+    return ageDays > 365 ? 'Older effective date — current status unverified; check DRAP' : '';
+  }
+
   function sortList(list) {
     var mode = sortEl.value;
     var big = Number.MAX_VALUE;
@@ -226,7 +233,7 @@
         '<td>' + esc(r.pack) + '</td>' +
         '<td>' + (r.price !== null ? fmt(r.price) : '&mdash;') + '</td>' +
         '<td>' + (r.unit !== null ? fmt(r.unit) : '&mdash;') + '</td>' +
-        '<td>' + esc(r.date) + '</td>' +
+        '<td>' + esc(r.date) + (effectiveDateWarning(r.date) ? '<span class="sub">' + esc(effectiveDateWarning(r.date)) + '</span>' : '') + '</td>' +
         '<td>' + (r.source.indexOf('https://e.dra.gov.pk/') === 0 ? '<a href="' + esc(r.source) + '" target="_blank" rel="noopener">DRAP index page</a>' : '<a href="https://e.dra.gov.pk/public/price" target="_blank" rel="noopener">Search DRAP index</a><span class="sub">Source page not recorded</span>') + '</td></tr>';
     }
     body.insertAdjacentHTML('beforeend', html);
