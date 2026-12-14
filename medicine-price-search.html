@@ -227,7 +227,7 @@
         '<td>' + (r.price !== null ? fmt(r.price) : '&mdash;') + '</td>' +
         '<td>' + (r.unit !== null ? fmt(r.unit) : '&mdash;') + '</td>' +
         '<td>' + esc(r.date) + '</td>' +
-        '<td>' + (r.source.indexOf('https://e.dra.gov.pk/') === 0 ? '<a href="' + esc(r.source) + '" target="_blank" rel="noopener">DRAP record</a>' : '&mdash;') + '</td></tr>';
+        '<td>' + (r.source.indexOf('https://e.dra.gov.pk/') === 0 ? '<a href="' + esc(r.source) + '" target="_blank" rel="noopener">DRAP index page</a>' : '<a href="https://e.dra.gov.pk/public/price" target="_blank" rel="noopener">Search DRAP index</a><span class="sub">Source page not recorded</span>') + '</td></tr>';
     }
     body.insertAdjacentHTML('beforeend', html);
     shown = end;
