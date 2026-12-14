@@ -218,8 +218,16 @@
     body.innerHTML = '';
     shown = 0;
     if (!tokens.length) {
-      tbl.hidden = true; moreBtn.hidden = true; countEl.textContent = '';
-      statusEl.textContent = rows.length + ' products loaded. Type a medicine name to search.';
+      results = sortList(rows);
+      if (!results.length) {
+        tbl.hidden = true; moreBtn.hidden = true; countEl.textContent = '';
+        statusEl.textContent = 'No verified product records are currently loaded. Please try again later, or check DRAP\'s PharmaPrice Index.';
+        return;
+      }
+      statusEl.textContent = 'Showing all selected records in the MediPriceHub dataset. Search by brand, generic name, manufacturer or registration number to narrow the list. This is not a complete register of medicines.';
+      countEl.textContent = results.length + (results.length === 1 ? ' product' : ' products');
+      tbl.hidden = false;
+      renderMore();
       return;
     }
     results = sortList(rows.filter(function (r) {
