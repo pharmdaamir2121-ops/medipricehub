@@ -152,7 +152,8 @@
     var head = table[0].map(function (h) { return h.trim().toLowerCase(); });
     function col(name, fb) { var k = head.indexOf(name); return k > -1 ? k : fb; }
     var iName = col('product name', 0), iReg = col('reg. number', 1), iMan = col('manufacturer', 2),
-        iPack = col('pack size', 4), iPrice = col('price', 5), iDate = col('effective from', 6);
+        iPack = col('pack size', 4), iPrice = col('price', 5), iDate = col('effective from', 6),
+        iSource = col('source url', 7);
     var list = [];
     for (var r = 1; r < table.length; r++) {
       var t = table[r];
