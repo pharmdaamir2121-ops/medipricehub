@@ -38,6 +38,25 @@
     <p>Type a <strong>generic name</strong> (the active ingredient) or a brand to see the listed products, their pack sizes and official prices. This is a selected dataset, not a complete list of registered medicines. Rows with a DRAP source link were checked against the linked official index page on 14 December 2026. Historical notification entries are labelled. Check the effective date on each row and recheck DRAP before relying on a price. If a medicine is not listed, check DRAP's <a href="https://e.dra.gov.pk/public/price" rel="noopener">PharmaPrice Index</a> directly.</p>
   </div>
 
+  <h2>Examples from the official DRAP price index</h2>
+  <p>These sample entries were checked against the linked DRAP index pages on 14 December 2026. They are examples, not a complete medicine list. Match the registration number, manufacturer, strength and pack size to the product in hand.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Product</th><th>Registration</th><th>Pack</th><th>DRAP listed price</th><th>Effective from</th><th>Official source</th></tr></thead>
+      <tbody>
+        <tr><td>Paracetamol 500mg tablets (P.D.H.)</td><td>002278</td><td>20 x 10's</td><td>Rs 762.93</td><td>27 Jul 2026</td><td><a href="https://e.dra.gov.pk/public/price?page=1002" target="_blank" rel="noopener">DRAP index page 1002</a></td></tr>
+        <tr><td>Anamol suspension (Paracetamol 120mg/5ml)</td><td>002285</td><td>60ml</td><td>Rs 66.01</td><td>27 Jul 2026</td><td><a href="https://e.dra.gov.pk/public/price?page=1002" target="_blank" rel="noopener">DRAP index page 1002</a></td></tr>
+        <tr><td>Atropine eye drops (P.D.H.)</td><td>002279</td><td>10ml</td><td>Rs 62.55</td><td>27 Jul 2026</td><td><a href="https://e.dra.gov.pk/public/price?page=1002" target="_blank" rel="noopener">DRAP index page 1002</a></td></tr>
+        <tr><td>Pilocarpine 1% eye drops (P.D.H.)</td><td>002280</td><td>15ml</td><td>Rs 76.22</td><td>27 Jul 2026</td><td><a href="https://e.dra.gov.pk/public/price?page=1002" target="_blank" rel="noopener">DRAP index page 1002</a></td></tr>
+        <tr><td>CEFTAS-DS suspension (Cefixime 200mg/5ml)</td><td>045018</td><td>30ml</td><td>Rs 404.31</td><td>23 Jul 2026</td><td><a href="https://e.dra.gov.pk/public/price?page=892" target="_blank" rel="noopener">DRAP index page 892</a></td></tr>
+        <tr><td>CEFIM suspension (Cefixime 100mg/5ml)</td><td>022108</td><td>30ml</td><td>Rs 365.33</td><td>22 Jul 2026</td><td><a href="https://e.dra.gov.pk/public/price?page=892" target="_blank" rel="noopener">DRAP index page 892</a></td></tr>
+        <tr><td>Colitran suspension</td><td>005540</td><td>50ml</td><td>Rs 28.26</td><td>27 Jul 2026</td><td><a href="https://e.dra.gov.pk/public/price?page=898" target="_blank" rel="noopener">DRAP index page 898</a></td></tr>
+        <tr><td>Kuinopt eye drops</td><td>025600</td><td>5ml</td><td>Rs 163.98</td><td>27 Jul 2026</td><td><a href="https://e.dra.gov.pk/public/price?page=898" target="_blank" rel="noopener">DRAP index page 898</a></td></tr>
+        <tr><td>Imatigliv 100mg tablets</td><td>118049</td><td>60's</td><td>Rs 72,284.27</td><td>23 Jul 2026</td><td><a href="https://e.dra.gov.pk/public/price?page=898" target="_blank" rel="noopener">DRAP index page 898</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div class="search-box">
     <label for="q">Search by generic name, brand or manufacturer</label>
     <input id="q" type="search" placeholder="For example: paracetamol, enoxaparin" autocomplete="off">
@@ -45,7 +64,7 @@
   <div class="tools">
     <label for="sort">Sort by</label>
     <select id="sort">
-      <option value="unit">Price per tablet (lowest first)</option>
+      <option value="unit">Unit price (lowest first)</option>
       <option value="price">Pack price (lowest first)</option>
       <option value="name">Name (A to Z)</option>
     </select>
@@ -56,7 +75,7 @@
 
   <div class="scroll">
     <table id="tbl" hidden>
-      <thead><tr><th>Product</th><th>Manufacturer</th><th>Pack size</th><th>Price (Rs)</th><th>Per tablet (approx.)</th><th>Effective from</th><th>Source</th></tr></thead>
+      <thead><tr><th>Product</th><th>Manufacturer</th><th>Pack size</th><th>Price (Rs)</th><th>Approx. unit price</th><th>Effective from</th><th>Source</th></tr></thead>
       <tbody id="body"></tbody>
     </table>
   </div>
