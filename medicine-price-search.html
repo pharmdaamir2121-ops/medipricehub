@@ -40,7 +40,7 @@
 
   <h2>Selected records from the official DRAP price index</h2>
   <p>This table contains 22 selected medicine-pack records, checked against the linked DRAP PharmaPrice Index pages on 15 December 2026. It is a small sample, not a complete medicine list. Match the registration number, manufacturer, category and pack size to the product in hand. Prices and index page positions can change; recheck DRAP before relying on a figure.</p>
-  <div class="scroll">
+  <div class="scroll" id="static-records">
     <table>
       <thead><tr><th>Product</th><th>Registration</th><th>Manufacturer</th><th>Category</th><th>Pack</th><th>DRAP listed price</th><th>Effective from</th><th>Official source</th></tr></thead>
       <tbody>
@@ -292,7 +292,7 @@
 
   fetch('medicine-data.csv')
     .then(function (r) { if (!r.ok) throw new Error('load'); return r.text(); })
-    .then(function (t) { rows = build(parseCSV(t)); search(); })
+    .then(function (t) { rows = build(parseCSV(t)); search(); if (rows.length) document.getElementById('static-records').hidden = true; })
     .catch(function () { statusEl.textContent = 'The price data could not be loaded. Please try again later, or check DRAP\'s PharmaPrice Index.'; });
 })();
 </script>
